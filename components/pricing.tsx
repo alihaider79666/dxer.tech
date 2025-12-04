@@ -150,10 +150,25 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Pencil, Search, X, Play } from "lucide-react";
 
-export default function Services() {
-  const [selectedService, setSelectedService] = useState(null);
+interface Service {
+  name: string;
+  description: string;
+  features: string[];
+  icon: string;
+  illustration: string;
+  popular: boolean;
+  details: {
+    title: string;
+    subtitle: string;
+    description: string;
+    list: string[];
+  };
+}
 
-  const services = [
+export default function Services() {
+  const [selectedService, setSelectedService] = useState<Service | null>(null);
+
+  const services: Service[] = [
     {
       name: "Product Development",
       description:
