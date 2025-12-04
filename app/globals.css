@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 10 85% 5%;
+    --foreground: 0 0% 100%;
+    --card: 10 85% 8%;
+    --card-foreground: 0 0% 100%;
+    --popover: 10 85% 8%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 10 85% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 10 85% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 10 85% 20%;
+    --muted-foreground: 10 85% 70%;
+    --accent: 10 85% 25%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 10 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 10 85% 20%;
+    --input: 10 85% 20%;
+    --ring: 10 85% 55%;
+    --radius: 0rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom cursor */
+@media (min-width: 768px) {
+  * {
+    cursor: none;
+  }
+
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border: 1px solid white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s;
+  }
+
+  .custom-cursor.active {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  a,
+  button {
+    cursor: none;
+  }
+
+  a:hover ~ .custom-cursor,
+  button:hover ~ .custom-cursor {
+    width: 50px;
+    height: 50px;
+    background-color: rgb(238, 76, 43);
+  }
+}
+
+/* Brutalist typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EE4B2B
+}
+
+::-webkit-scrollbar-thumb {
+  background: #EE4B2B
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #EE4B2B
+}
+ 
